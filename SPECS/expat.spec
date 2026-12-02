@@ -3,7 +3,7 @@
 Summary: An XML parser library
 Name: expat
 Version: %(echo %{unversion} | sed 's/_/./g')
-Release: 17.1%{?dist}
+Release: 17.2%{?dist}
 Source: https://github.com/libexpat/libexpat/archive/R_%{unversion}.tar.gz#/expat-%{version}.tar.gz
 URL: https://libexpat.github.io/
 License: MIT
@@ -30,6 +30,10 @@ Patch18: expat-2.2.5-CVE-2024-50602.patch
 Patch19: expat-2.2.5-CVE-2024-8176.patch
 
 Patch1001: CVE-2026-93990.patch
+# CVE-2024-28757 - adapted from Rocky Linux: https://git.rockylinux.org/staging/src-rhel/rpms/expat/-/raw/c9s/SOURCES/expat-2.5.0-CVE-2024-28757.patch (relative to the source it omits 30 changed lines)
+Patch1002: expat-2.2.5-CVE-2024-28757.patch
+# CVE-2026-66046 - adapted from Rocky Linux: https://git.rockylinux.org/staging/src-rhel/rpms/expat/-/raw/c9/SOURCES/expat-2.5.0-CVE-2026-66046.patch (relative to the source it omits 42 changed lines)
+Patch1003: expat-2.2.5-CVE-2026-66046.patch
 
 %description
 This is expat, the C library for parsing XML, written by James Clark. Expat
@@ -80,6 +84,8 @@ pushd ..
 %patch19 -p1 -b .CVE-2024-8176
 
 %patch1001 -p1 -b .CVE-2026-93990
+%patch1002 -p1 -b .CVE-2024-28757
+%patch1003 -p1 -b .CVE-2026-66046
 popd
 
 sed -i 's/install-data-hook/do-nothing-please/' lib/Makefile.am
@@ -128,6 +134,10 @@ make check
 %{_libdir}/lib*.a
 
 %changelog
+* Mon Nov 16 2026 pmp <packager@ciq.com> - 2.2.5-17.2
+- Fix CVE-2024-28757
+- Fix CVE-2026-66046
+
 * Wed Sep 23 2026 Pratham Patel <ppatel@ciq.com> - 2.2.5-17.1
 - Fix CVE-2026-93990
 
