@@ -3,7 +3,7 @@
 Summary: An XML parser library
 Name: expat
 Version: %(echo %{unversion} | sed 's/_/./g')
-Release: 3.1%{?dist}.3
+Release: 3.2%{?dist}.3
 Source: https://github.com/libexpat/libexpat/archive/R_%{unversion}.tar.gz#/expat-%{version}.tar.gz
 URL: https://libexpat.github.io/
 License: MIT
@@ -25,6 +25,14 @@ Patch5: expat-2.5.0-CVE-2024-50602.patch
 Patch6: expat-2.5.0-CVE-2024-8176.patch
 
 Patch1001: CVE-2026-93990.patch
+# CVE-2026-45186 - adapted from github.com: https://github.com/libexpat/libexpat/pull/1216.patch (relative to the source it omits 103 changed lines)
+Patch1002: expat-2.5.0-CVE-2026-45186.patch
+# CVE-2026-115506 - adapted from github.com: https://github.com/libexpat/libexpat/pull/1433.patch (relative to the source it omits 86 changed lines)
+Patch1003: expat-2.5.0-CVE-2026-115506.patch
+# CVE-2026-66046, CVE-2026-76641 - adapted from github.com: https://github.com/libexpat/libexpat/pull/1321.patch (relative to the source it omits 38 changed lines); the dtdCopy out-of-bounds fix (CVE-2026-76641) also from https://github.com/libexpat/libexpat/pull/1331.patch
+Patch1004: expat-2.5.0-CVE-2026-66046.patch
+# CVE-2026-77214 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/expat/-/raw/r8/SOURCES/expat-2.5.0-CVE-2026-77214.patch
+Patch1005: expat-2.5.0-CVE-2026-77214.patch
 
 %description
 This is expat, the C library for parsing XML, written by James Clark. Expat
@@ -62,6 +70,10 @@ pushd ..
 %patch6 -p1 -b .CVE-2024-8176
 
 %patch1001 -p1 -b .CVE-2026-93990
+%patch1002 -p1 -b .CVE-2026-45186
+%patch1003 -p1 -b .CVE-2026-115506
+%patch1004 -p1 -b .CVE-2026-66046
+%patch1005 -p1 -b .CVE-2026-77214
 popd
 
 sed -i 's/install-data-hook/do-nothing-please/' lib/Makefile.am
@@ -110,6 +122,13 @@ make check
 %{_libdir}/lib*.a
 
 %changelog
+* Fri Nov 20 2026 pmp <packager@ciq.com> - 2.5.0-3.2.3
+- Fix CVE-2026-45186
+- Fix CVE-2026-115506
+- Fix CVE-2026-66046
+- Fix CVE-2026-76641
+- Fix CVE-2026-77214
+
 * Wed Sep 23 2026 Pratham Patel <ppatel@ciq.com> - 2.5.0-3.1.3
 - Fix CVE-2026-93990
 
