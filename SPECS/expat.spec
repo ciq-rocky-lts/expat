@@ -3,7 +3,7 @@
 Summary: An XML parser library
 Name: expat
 Version: %(echo %{unversion} | sed 's/_/./g')
-Release:        5.6%{?dist}
+Release:        5.7%{?dist}
 Source: https://github.com/libexpat/libexpat/archive/R_%{unversion}.tar.gz#/expat-%{version}.tar.gz
 URL: https://libexpat.github.io/
 License: MIT
@@ -35,6 +35,8 @@ Patch1002: expat-2.5.0-CVE-2026-66046.patch
 Patch1003: expat-2.5.0-CVE-2026-77214.patch
 # CVE-2026-115506
 Patch1004: expat-2.5.0-CVE-2026-115506.patch
+# CVE-2026-137992 - adapted from github.com: https://github.com/libexpat/libexpat/pull/1537.patch (relative to the source it re-anchors its removed line `- = lookup(parser, &(type->defaultAttForName), attId->name, 0);` to this baseline's `- = (NAMED *)lookup(parser, &(type->defaultAttForName), attId->name, 0);`)
+Patch1005: expat-2.5.0-CVE-2026-137992.patch
 
 %description
 This is expat, the C library for parsing XML, written by James Clark. Expat
@@ -77,6 +79,7 @@ pushd ..
 %patch1002 -p1 -b .CVE-2026-66046
 %patch1003 -p1 -b .CVE-2026-77214
 %patch1004 -p1 -b .CVE-2026-115506
+%patch1005 -p1 -b .CVE-2026-137992
 popd
 
 sed -i 's/install-data-hook/do-nothing-please/' lib/Makefile.am
@@ -125,6 +128,9 @@ make check
 %{_libdir}/lib*.a
 
 %changelog
+* Fri Dec 11 2026 pmp <packager@ciq.com> - 2.5.0-5.7
+- Fix CVE-2026-137992
+
 * Tue Nov 24 2026 pmp <packager@ciq.com> - 2.5.0-5.6
 - Fix CVE-2026-115506
 
