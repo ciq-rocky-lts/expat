@@ -3,7 +3,7 @@
 Summary: An XML parser library
 Name: expat
 Version: %(echo %{unversion} | sed 's/_/./g')
-Release: 3.2%{?dist}.3
+Release: 3.3%{?dist}.3
 Source: https://github.com/libexpat/libexpat/archive/R_%{unversion}.tar.gz#/expat-%{version}.tar.gz
 URL: https://libexpat.github.io/
 License: MIT
@@ -33,6 +33,10 @@ Patch1003: expat-2.5.0-CVE-2026-115506.patch
 Patch1004: expat-2.5.0-CVE-2026-66046.patch
 # CVE-2026-77214 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/expat/-/raw/r8/SOURCES/expat-2.5.0-CVE-2026-77214.patch
 Patch1005: expat-2.5.0-CVE-2026-77214.patch
+# CVE-2026-137992 - adapted from github.com: https://github.com/libexpat/libexpat/pull/1537.patch (relative to the source it re-anchors its removed line `- = lookup(parser, &(type->defaultAttForName), attId->name, 0);` to this baseline's `- = (NAMED *)lookup(parser, &(type->defaultAttForName), attId->name, 0);`)
+Patch1006: expat-2.5.0-CVE-2026-137992.patch
+# CVE-2025-59375 - adapted from Rocky Linux: https://git.rockylinux.org/staging/rpms/expat/-/raw/r9/SOURCES/expat-2.5.0-CVE-2025-59375.patch (relative to the source it adds 12 changed lines)
+Patch1007: expat-2.5.0-CVE-2025-59375.patch
 
 %description
 This is expat, the C library for parsing XML, written by James Clark. Expat
@@ -74,6 +78,8 @@ pushd ..
 %patch1003 -p1 -b .CVE-2026-115506
 %patch1004 -p1 -b .CVE-2026-66046
 %patch1005 -p1 -b .CVE-2026-77214
+%patch1006 -p1 -b .CVE-2026-137992
+%patch1007 -p1 -b .CVE-2025-59375
 popd
 
 sed -i 's/install-data-hook/do-nothing-please/' lib/Makefile.am
@@ -122,6 +128,10 @@ make check
 %{_libdir}/lib*.a
 
 %changelog
+* Sun Dec 13 2026 pmp <packager@ciq.com> - 2.5.0-3.3.3
+- Fix CVE-2026-137992
+- Fix CVE-2025-59375
+
 * Fri Nov 20 2026 pmp <packager@ciq.com> - 2.5.0-3.2.3
 - Fix CVE-2026-45186
 - Fix CVE-2026-115506
